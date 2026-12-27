@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-obsidian: #09090b;
+  --color-surface: #111114;
+  --color-surface-elevated: #17171b;
+  --color-ivory: #f4f2ed;
+  --color-stone-muted: #a19e97;
+  --color-amber-gold: #d4a853;
+  --color-amber-gold-hover: #e2bc6f;
+  --color-hairline: rgba(255, 255, 255, 0.1);
+}
+
+:root {
+  color-scheme: dark;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: #09090b;
+  color: #f4f2ed;
+  font-family: var(--font-sans);
+  scroll-padding-top: 84px;
+}
+
+body {
+  overflow-x: hidden;
+  letter-spacing: 0.01em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2b31;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #404048;
+}
+
+/* React Bits-inspired Spotlight Card */
+.spotlight-card {
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+  --spotlight-opacity: 0;
+  --spotlight-color: rgba(212, 168, 83, 0.14);
+}
+
+.spotlight-overlay {
+  opacity: var(--spotlight-opacity);
+  transition: opacity 280ms var(--ease-settle);
+  background: radial-gradient(
+    420px circle at var(--spotlight-x) var(--spotlight-y),
+    var(--spotlight-color),
+    transparent 65%
+  );
+}
+
+/* Magnetic Button smooth return */
+.magnetic-btn {
+  transition:
+    transform 240ms var(--ease-settle),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+  will-change: transform;
+}
+
+/* Subtle champagne-gold text shimmer on kicker */
+@keyframes shimmerSweep {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.shimmer-kicker {
+  background: linear-gradient(
+    110deg,
+    #d4a853 20%,
+    #f5dfb0 48%,
+    #d4a853 76%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerSweep 6.5s linear infinite;
+}
+
+/* Restrained ambient stage-light drift in hero background */
+@keyframes beamDrift {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+    opacity: 0.65;
+  }
+}
+
+.hero-ambient-beam {
+  animation: beamDrift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Marquee divider */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Modal reveal */
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-reveal {
+  animation: modalReveal 240ms var(--ease-settle) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .animate-modal-reveal,
+  .hero-ambient-beam,
+  .shimmer-kicker {
+    animation: none !important;
+  }
+  .shimmer-kicker {
+    color: #d4a853;
+    background: none;
+  }
+  .spotlight-overlay {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
